@@ -148,7 +148,7 @@
 
         .players-results {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, max(350px, calc((100% - 40px) / 3))), 1fr));
             gap: 20px;
             margin-top: 24px;
         }
@@ -699,7 +699,7 @@
             <div class="info-item">
                 <label data-i18n="str_player">Player Number</label>
                 <div class="info-value">
-                    <input type="number" id="joinNum" min="2" max="3" value="2">
+                    <input type="number" id="joinNum" min="2" max="9" value="2">
                 </div>
                 <label data-i18n="str_round">Round</label>
                 <div class="info-value">
@@ -852,7 +852,7 @@
     function getUrlParams() {
         const params = new URLSearchParams(window.location.search);
         const playerCount = parseInt(params.get('playerCount')) || 0;
-        const validatedPlayerCount = Math.min(Math.max(playerCount, 2), 3);
+        const validatedPlayerCount = Math.min(Math.max(playerCount, 2), 9);
         const round = parseInt(params.get('round')) || 0;
         const blockHash_1 = params.get('h-1') || "";
         const slot_1 = params.get('s-1') || "";
@@ -1062,7 +1062,7 @@ return await main();
         const joinNumInput = document.getElementById('joinNum');
         joinNumInput.addEventListener('input', function(event) {
             const newCount = parseInt(event.target.value) || 2; 
-            const validatedCount = Math.min(Math.max(newCount, 2), 3); 
+            const validatedCount = Math.min(Math.max(newCount, 2), 9); 
             if (validatedCount !== userNum) {
                 userNum = validatedCount;
                 renderPlayerCards(params, userRoundList);
@@ -1141,7 +1141,7 @@ return await main();
         }
         container.innerHTML = html;
         for (let i = 0; i < userNum; i++) {
-            setUserRoundInfo(i,roundList[i]);
+            setUserRoundInfo(i, roundList[i] || []);
         }
 
     }
@@ -1202,9 +1202,7 @@ return await main();
     //Run Button Click Handler
     async function onRunClick(e) {
         const params = getUrlParams();
-        let userWallet0 = document.getElementById("userWallet_0");
-        let userWallet1 = document.getElementById("userWallet_1");
-        let userWallet2 = document.getElementById("userWallet_2");
+        const walletsChanged = userNum !== params.userWallet.length || Array.from({ length: userNum }, (_, i) => document.getElementById("userWallet_" + i).value).some((wallet, i) => wallet !== params.userWallet[i]);
         //
         let code = "";
         if (blockHashAfterInp.value !== params.blockHash_1
@@ -1213,9 +1211,7 @@ return await main();
         || blockHashLast2Inp.value !== params.blockHash_3
         || blockHashLast3Inp.value !== params.blockHash_4
         || parseInt(roundInput.value) !== params.round
-        || (userWallet0 !== undefined && userWallet0 !== null && userWallet0.value !== params.userWallet[0])
-        || (userWallet1 !== undefined && userWallet1 !== null && userWallet1.value !== params.userWallet[1])
-        || (userWallet2 !== undefined && userWallet2 !== null && userWallet2.value !== params.userWallet[2])
+        || walletsChanged
         ) {
             let obj = {};
             obj.blockHash_1 = blockHashAfterInp.value;
