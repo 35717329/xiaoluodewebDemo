@@ -468,7 +468,7 @@
                 str_viewSolana: "在Solana中查看 →",
                 str_remark: "以下數據根據\"JS代碼在線編輯\"執行後得到的結果",
                 str_hashValueSp: "Hash值（Hex）",
-                str_hashValueSp2: "範圍（0-f）",
+                str_hashValueSp2: "哈希後4位",
                 str_errorStr1: "當前環境不支持 SHA-256 函數",
                 str_errorStr2: "JavaScript代碼執行异常，請先解决錯誤或重置代碼",
                 str_content1: "點擊\"運行\"按鈕，開始校驗",
@@ -499,7 +499,7 @@
                 str_viewSolana: "View on Solana →",
                 str_remark: "The following values are the results obtained after running the code through the \"Online JS Code Editor.\"",
                 str_hashValueSp: "Hash Value (Hex)",
-                str_hashValueSp2: "Interval Value (0-f)",
+                str_hashValueSp2: "Last 4 chars of Hash",
                 str_errorStr1: "The current environment does not support SHA-256 function computation",
                 str_errorStr2: "A JavaScript execution error occurred. Please resolve the error or reset the code",
                 str_content1: "Click the \"Run\" button to start verification.",
@@ -644,7 +644,7 @@
             <div class="info-item ">
                 <label data-i18n="str_round">Round</label>
                 <div class="info-value">
-                    <input type="number" id="round" min="0" max="100" value="4" disabled>
+                    <input type="number" id="round" min="1" max="1" value="1" disabled>
                 </div>
             </div>
         </div>
@@ -872,7 +872,7 @@
         blockHashLast2Inp.value = params.blockHash_3;
         blockHashLast3Inp.value = params.blockHash_4;
         userWalletInp.value = params.userWallet;
-        roundInput.value = 4;
+        roundInput.value = 1;
         defaultCode =
 `//Calculate the hash of the current string.
 async function computeBaseHash(str) {
@@ -960,7 +960,7 @@ async function main() {
     let userPublicKey = "${params.userWallet}";
     let basePublicKey = base + userPublicKey;
     //generate result
-    let result = await generateResult(basePublicKey, 4);
+    let result = await generateResult(basePublicKey, 1);
     console.log("result  ", result);
     resultList.push(result);
     return resultList;
@@ -1040,7 +1040,7 @@ return await main();
                 <div class="div-round">${getTranslationsText('str_preCont1')}${round.roundNum} ${getTranslationsText('str_preCont2')}</div>
                 <div class="round-hash-item">
                     <span>${round.hexStr}</span>
-                    <span>${round.value} → ${round.value.toString(16)} (hex)</span>
+                    <span>${round.hexStr.slice(-4)}</span>
                 </div>
             `;
         }
