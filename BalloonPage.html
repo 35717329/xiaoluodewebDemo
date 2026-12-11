@@ -517,7 +517,7 @@
                 str_wallet: "錢包地址",
                 str_viewSolana: "在Solana中查看 →",
                 str_hashValueSp: "Hash值（Hex）",
-                str_hashValueSp2: "爆炸倍率", str_historyTitle: "歷史 Hash", str_historyCount: "歷史回合",
+                str_hashValueSp2: "數值", str_historyTitle: "歷史 Hash", str_historyCount: "歷史回合",
             },
             en: {
                 str_crash: "Crash", str_safe: "Safe", str_title: "GameBalloon Hash Validator",
@@ -546,7 +546,7 @@
                 str_wallet: "Wallet Address",
                 str_viewSolana: "View on Solana →",
                 str_hashValueSp: "Hash Value (Hex)",
-                str_hashValueSp2: "Burst Multiplier", str_historyTitle: "Historical Hashes", str_historyCount: "History Round",
+                str_hashValueSp2: "Number", str_historyTitle: "Historical Hashes", str_historyCount: "History Round",
             }
         };
 
@@ -865,37 +865,83 @@
         editorParams = JSON.stringify(params);
         defaultCode =
 `
+//Calculate the SHA-256 value of a byte array.
+async function computeSha256(data) {
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    return new Uint8Array(hashBuffer);
+}
+
+//Hex to Byte Array
+function hexToBytes(hex) {
+    const bytes = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < hex.length; i += 2) {
+        bytes[i / 2] = parseInt(hex.substr(i, 2), 16);
+    }
+    return bytes;
+}
+
+//Convert a byte array to a hexadecimal string.
+function bytesToHex(bytes) {
+    return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+//Normalize a byte array.
+async function normalizeHash(decoded) {
+    try {
+        // Convert a byte array to an unsigned large integer.
+        // Convert a Uint8Array to a hexadecimal string, then to a BigInt.
+        const hexString = Array.from(decoded)
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
+        const hashValue = BigInt('0x' + hexString);
+
+        // Normalization, with a denominator of 2^256.
+        const maxValue = 2n ** 256n;
+
+        // Convert to a normalized decimal (between 0 and 1, exclusive of 1).
+        // Since BigInt division truncates, it is converted to a Number here.
+        const highBits = hashValue >> 200n;
+        const maxHighBits = maxValue >> 200n;
+        const normalizedValue = Number(highBits) / Number(maxHighBits);
+        return normalizedValue;
+    } catch (e) {
+        throw new Error("normalizeHash Fail:" + e.message);
+    }
+}
+
+//Transform the normalized values.
+function calculateMultiple(num) {
+    const {hash, rtp, historyNum} = ${editorParams};
+    const rtpPercent = Number(rtp);
+    let floorMultiplier = rtpPercent / (1.0 - num);
+    if (floorMultiplier < 100) {
+        floorMultiplier = 100;
+    }
+    floorMultiplier = Math.trunc(floorMultiplier);
+    return floorMultiplier / 100;
+}
+
 async function main() {
     const {hash, rtp, historyNum} = ${editorParams};
     const inputHash = hash.trim();
     const rtpPercent = Number(rtp);
     const historyCount = Number(historyNum);
-    if (!/^[0-9a-fA-F]{64}$/.test(inputHash)) {
-        throw new Error('Expected a 64-character hexadecimal Hash.');
-    }
-    if (!rtp.trim() || !Number.isFinite(rtpPercent) || rtpPercent < 0 || rtpPercent > 100) {
-        throw new Error('Expected an RTP percentage from 0 to 100.');
-    }
-    if (!Number.isSafeInteger(historyCount) || historyCount < 0) {
-        throw new Error('Expected a non-negative integer for historyNum.');
-    }
+
     const encoder = new TextEncoder();
-    const maximum = (1n << 256n) - 1n;
-    async function digestHex(input) {
-        const bytes = await crypto.subtle.digest('SHA-256', encoder.encode(input));
-        return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
-    }
-    const hexStr = await digestHex(inputHash);
-    const digestNumber = BigInt('0x' + hexStr);
-    const randomValue = Number(digestNumber) / Number(maximum) * 1_000_000_000;
-    const remaining = Number(maximum - digestNumber) / Number(maximum);
-    const value = remaining === 0 ? Infinity : (rtpPercent / 100) / remaining;
-    const results = [{inputHash, hexStr, randomValue, value}];
+    let data = encoder.encode(inputHash);
+    let bytes = await computeSha256(data);
+    let normalized = await normalizeHash(bytes);
+    normalized = calculateMultiple(normalized);
+    const results = [{hash: inputHash, normalized}];
+
     const history = [];
-    let current = hexStr;
+    let currentHex = bytesToHex(bytes);
     for (let index = 0; index < historyCount; index++) {
-        if (index > 0) current = await digestHex(current);
-        history.push(current);
+        history.push(currentHex);
+
+        //Calculate the input for the next round: the SHA-256 hash of the current hexadecimal string.
+        const nextBytes = await computeSha256(encoder.encode(currentHex));
+        currentHex = bytesToHex(nextBytes);
     }
     console.log({results, history});
     return [results, history];
@@ -964,8 +1010,8 @@ return await main();
             item.className = 'round-hash-item';
             const digest = document.createElement('span');
             const outcome = document.createElement('span');
-            digest.textContent = round.hexStr;
-            outcome.textContent = Number.isFinite(round.value) ? munFix(round.value) + '×' : '∞';
+            digest.textContent = round.hash;
+            outcome.textContent = Number.isFinite(round.normalized) ? munFix(round.normalized) + "x": '--';
             item.append(digest, outcome);
             results.append(item);
         }

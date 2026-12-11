@@ -530,7 +530,7 @@
                 str_wallet: "錢包地址",
                 str_viewSolana: "在Solana中查看 →",
                 str_hashValueSp: "Hash值（Hex）",
-                str_hashValueSp2: "結果", str_historyTitle: "歷史 Hash", str_historyCount: "歷史回合",
+                str_hashValueSp2: "數值", str_historyTitle: "歷史 Hash", str_historyCount: "歷史回合",
             },
             en: {
                 str_crash: "Crash", str_safe: "Safe", str_title: "GameChicken Hash Validator",
@@ -562,7 +562,7 @@
                 str_wallet: "Wallet Address",
                 str_viewSolana: "View on Solana →",
                 str_hashValueSp: "Hash Value (Hex)",
-                str_hashValueSp2: "Result", str_historyTitle: "Historical Hashes", str_historyCount: "History Round",
+                str_hashValueSp2: "Number", str_historyTitle: "Historical Hashes", str_historyCount: "History Round",
             }
         };
 
@@ -996,7 +996,7 @@ return await main();
             const digest = document.createElement('span');
             const outcome = document.createElement('span');
             digest.textContent = round.hexStr;
-            outcome.textContent = munFix(round.value) + '%';
+            outcome.textContent = munFix(round.value);
             item.append(digest, outcome);
             results.append(heading, item);
         }
@@ -1005,7 +1005,8 @@ return await main();
     }
 
     function munFix(num) {
-        return Math.floor(num * 100) / 100;
+        //The calculated percentage is already truncated; only pad its display here.
+        return Number(num).toFixed(2);
     }
 
     //Clear Output Display (Does not clear the capture array; resets upon each run)
