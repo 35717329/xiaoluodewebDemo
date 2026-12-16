@@ -3,26 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>奥林匹斯之门 · 开奖验证器</title>
-  <style>:root{color-scheme:dark;--bg:#0b1220;--card:#0f1929;--muted:#9aaac1;--accent:#00d1b2;--line:rgba(180,204,239,.12);--text:#e6eef6;--error:#ff8b91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,rgba(0,109,111,.12),transparent 42%),linear-gradient(180deg,#071122,#0b1220);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}.container{max-width:1280px;margin:auto;padding:32px 24px}.header{text-align:center;padding:16px 0 30px}.brand{color:#8aa2bd;letter-spacing:.18em;font-size:12px;font-weight:600}.brand span{letter-spacing:.06em;border-left:1px solid #385066;margin-left:12px;padding-left:12px}h1{font-size:30px;letter-spacing:.035em;margin:13px 0 8px;color:#e5fbff}h2{font-size:18px;margin:0;font-weight:600}h3{font-size:16px;margin:0 0 14px}p{margin:0 0 10px}.header p{color:var(--muted)}.version{font-size:13px;color:#72918f;margin-top:15px}.card{background:var(--card);padding:24px;border:1px solid var(--line);border-radius:12px;margin-bottom:22px;box-shadow:0 8px 30px #0002}.toolbar{display:flex;flex-wrap:wrap;gap:10px}button{font:600 14px/1.5 inherit;font-family:inherit;font-size:14px;font-weight:600;border:1px solid #30445f;background:#1b2d47;color:#c8ddf5;border-radius:24px;padding:10px 19px;cursor:pointer;transition:.18s}button:hover{background:#294264;border-color:#4f7196}button.primary{background:var(--accent);border-color:var(--accent);color:#042c29;padding-inline:26px}button.primary:hover{background:#46e0c7}button.danger{color:#ffa2a7;border-color:#633c4a;background:#392433}button:disabled{opacity:.45;cursor:not-allowed}.card-header{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:22px}.card-header>span{font-size:13px;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.wide{grid-column:1/-1}label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#b4c4dc}input,textarea,select{min-width:0;width:100%;font:inherit;font-size:16px;color:#d9e8fa;background:#0a1322;border:1px solid #2b3a50;border-radius:8px;padding:11px 13px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #00d1b21a}input::placeholder,textarea::placeholder{color:#71849d}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%239aaac1' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}small,.hint{color:var(--muted);font-size:13px;line-height:1.65}.check{flex-direction:row;align-items:center;align-self:center;padding-top:25px}.check input{width:17px;height:17px;accent-color:var(--accent)}.mono,textarea,pre{font-family:Consolas,"SFMono-Regular",monospace}.json-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.json-grid label{display:block}.json-grid textarea{margin-top:10px;display:block;min-height:260px;resize:vertical;font-size:14px;line-height:1.65}.json-grid small{display:block;margin-top:9px}.required,.optional{font-size:12px;padding:3px 8px;margin-left:7px;border-radius:4px;background:#1d3045;color:#90c8c2}.optional{color:#9aaac1}.notice{border:1px solid #2c455d;border-radius:8px;color:#b7c9dd;padding:12px 15px;margin-top:22px;font-size:14px;white-space:pre-wrap}.notice.error{border-color:#7b3b4c;color:var(--error);background:#341c2a}.notice.success{color:#65e1bd;border-color:#1d6457;background:#0d2e2b}.empty{text-align:center;padding:30px 10px 42px;color:#c1d3e7}.empty-icon{font-size:40px;line-height:1.5;color:#416179;margin-bottom:7px;font-family:monospace}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}.stat{padding:17px 20px;background:#142238;border:1px solid var(--line);border-radius:9px}.stat span{display:block;font-size:13px;color:var(--muted)}.stat strong{font-size:24px;font-weight:600;color:#4ae1c4;overflow-wrap:anywhere}.result-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}.board-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px}.board-top h3{margin:0}.board-top select{width:auto;font-size:14px}.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;background:#08121f;padding:12px;border-radius:10px;border:1px solid var(--line);margin-bottom:13px}.cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #30425e;border-radius:7px;background:linear-gradient(145deg,#203451,#14253b);position:relative;min-width:0;overflow:hidden}.cell b{font-size:20px;color:#b6d5ff}.cell small{font-size:10px;color:#90a6c1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}.cell.scatter{background:#3b2f1c;border-color:#a27c2c}.cell.scatter b{color:#ffd582}.cell.multiplier{background:#193f37;border-color:#388c73}.cell.multiplier b{color:#64e3b4}.cell.winning{box-shadow:inset 0 0 0 2px #00d1b2}.settlement{padding:20px;background:#0b1525;border:1px solid var(--line);border-radius:9px}.settlement dl{margin:0}.settlement dl div{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}.settlement dt{color:var(--muted)}.settlement dd{margin:0;text-align:right;overflow-wrap:anywhere}.comparison{border-top:1px solid var(--line);padding-top:22px;margin-top:25px}.comparison p{font-size:14px;color:var(--muted)}.diff{padding:12px;background:#311f2e;border:1px solid #663346;border-radius:8px;margin:9px 0;font:13px/1.7 Consolas,monospace;color:#ffabb1;overflow-wrap:anywhere}.diff p{color:inherit;font-family:inherit;margin:3px 0}.pass{color:#64e3b4!important}details{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:12px}summary{cursor:pointer;font-size:14px;color:#b3c9e4}summary span{font-size:12px;color:var(--muted);margin-left:10px}#code{height:350px;margin-top:14px;font-size:13px;resize:vertical}pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;color:#bccfe6}.logs{font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap;max-height:240px;overflow:auto;background:#09111e;color:#b6c9dd;padding:18px;border:1px solid var(--line);border-radius:8px}fieldset{border:1px solid var(--line);border-radius:8px;padding:20px;margin:24px 0 0}legend{font-size:14px;color:#a5c9c5;padding:0 8px}fieldset .hint{margin:15px 0 0}footer{text-align:center;font-size:12px;color:#8396ad;padding:4px 20px 25px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#d8f3ed;color:#123b34;padding:12px 22px;border-radius:9px;box-shadow:0 5px 30px #0008;z-index:10}[hidden]{display:none!important}@media(max-width:800px){.fields{grid-template-columns:1fr 1fr}.json-grid,.result-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card-header{align-items:flex-start}.card-header>span{max-width:45%;text-align:right}}@media(max-width:480px){.container{padding:18px 12px}.card{padding:17px}.header{padding-top:10px}h1{font-size:26px}.fields{grid-template-columns:1fr}.toolbar{gap:8px}button{padding:9px 13px}.check{padding-top:0}.brand{font-size:10px}.brand span{margin-left:8px;padding-left:8px}.card-header{gap:8px}h2{font-size:16px}.stat{padding:13px}.stat strong{font-size:21px}.board{gap:4px;padding:7px}.cell b{font-size:18px}.json-grid textarea{min-height:220px}fieldset{padding:13px}}
+  <title>开奖验证器</title>
+  <style>:root{color-scheme:dark;--bg:#0b1220;--card:#0f1929;--muted:#9aaac1;--accent:#00d1b2;--line:rgba(180,204,239,.12);--text:#e6eef6;--error:#ff8b91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,rgba(0,109,111,.12),transparent 42%),linear-gradient(180deg,#071122,#0b1220);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}.container{max-width:1280px;margin:auto;padding:32px 24px}.header{text-align:center;padding:16px 0 30px}.brand{color:#8aa2bd;letter-spacing:.06em;font-size:12px;font-weight:600}h1{font-size:30px;letter-spacing:.035em;margin:13px 0 8px;color:#e5fbff}h2{font-size:18px;margin:0;font-weight:600}h3{font-size:16px;margin:0 0 14px}p{margin:0 0 10px}.header p{color:var(--muted)}.version{font-size:13px;color:#72918f;margin-top:15px}.card{background:var(--card);padding:24px;border:1px solid var(--line);border-radius:12px;margin-bottom:22px;box-shadow:0 8px 30px #0002}.toolbar{display:flex;flex-wrap:wrap;gap:10px}button{font:600 14px/1.5 inherit;font-family:inherit;font-size:14px;font-weight:600;border:1px solid #30445f;background:#1b2d47;color:#c8ddf5;border-radius:24px;padding:10px 19px;cursor:pointer;transition:.18s}button:hover{background:#294264;border-color:#4f7196}button.primary{background:var(--accent);border-color:var(--accent);color:#042c29;padding-inline:26px}button.primary:hover{background:#46e0c7}button.danger{color:#ffa2a7;border-color:#633c4a;background:#392433}button:disabled{opacity:.45;cursor:not-allowed}.card-header{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:22px}.card-header>span{font-size:13px;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.wide{grid-column:1/-1}label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#b4c4dc}input,textarea,select{min-width:0;width:100%;font:inherit;font-size:16px;color:#d9e8fa;background:#0a1322;border:1px solid #2b3a50;border-radius:8px;padding:11px 13px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #00d1b21a}input::placeholder,textarea::placeholder{color:#71849d}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%239aaac1' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}small,.hint{color:var(--muted);font-size:13px;line-height:1.65}.check{flex-direction:row;align-items:center;align-self:center;padding-top:25px}.check input{width:17px;height:17px;accent-color:var(--accent)}.mono,textarea,pre{font-family:Consolas,"SFMono-Regular",monospace}.json-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.json-grid label{display:block}.json-grid textarea{margin-top:10px;display:block;min-height:260px;resize:vertical;font-size:14px;line-height:1.65}.json-grid small{display:block;margin-top:9px}.required,.optional{font-size:12px;padding:3px 8px;margin-left:7px;border-radius:4px;background:#1d3045;color:#90c8c2}.optional{color:#9aaac1}.notice{border:1px solid #2c455d;border-radius:8px;color:#b7c9dd;padding:12px 15px;margin-top:22px;font-size:14px;white-space:pre-wrap}.notice.error{border-color:#7b3b4c;color:var(--error);background:#341c2a}.notice.success{color:#65e1bd;border-color:#1d6457;background:#0d2e2b}.empty{text-align:center;padding:30px 10px 42px;color:#c1d3e7}.empty-icon{font-size:40px;line-height:1.5;color:#416179;margin-bottom:7px;font-family:monospace}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}.stat{padding:17px 20px;background:#142238;border:1px solid var(--line);border-radius:9px}.stat span{display:block;font-size:13px;color:var(--muted)}.stat strong{font-size:24px;font-weight:600;color:#4ae1c4;overflow-wrap:anywhere}.result-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}.board-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px}.board-top h3{margin:0}.board-top select{width:auto;font-size:14px}.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;background:#08121f;padding:12px;border-radius:10px;border:1px solid var(--line);margin-bottom:13px}.cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #30425e;border-radius:7px;background:linear-gradient(145deg,#203451,#14253b);position:relative;min-width:0;overflow:hidden}.cell b{color:#b6d5ff}.cell small{font-size:10px;color:#90a6c1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}.cell.scatter{background:#3b2f1c;border-color:#a27c2c}.cell.scatter b{color:#ffd582}.cell.multiplier{background:#193f37;border-color:#388c73}.cell.multiplier b{color:#64e3b4}.cell.winning{box-shadow:inset 0 0 0 2px #00d1b2}.settlement{padding:20px;background:#0b1525;border:1px solid var(--line);border-radius:9px}.settlement dl{margin:0}.settlement dl div{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}.settlement dt{color:var(--muted)}.settlement dd{margin:0;text-align:right;overflow-wrap:anywhere}.comparison{border-top:1px solid var(--line);padding-top:22px;margin-top:25px}.comparison p{font-size:14px;color:var(--muted)}.diff{padding:12px;background:#311f2e;border:1px solid #663346;border-radius:8px;margin:9px 0;font:13px/1.7 Consolas,monospace;color:#ffabb1;overflow-wrap:anywhere}.diff p{color:inherit;font-family:inherit;margin:3px 0}.pass{color:#64e3b4!important}details{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:12px}summary{cursor:pointer;font-size:14px;color:#b3c9e4}summary span{font-size:12px;color:var(--muted);margin-left:10px}#code{height:350px;margin-top:14px;font-size:13px;resize:vertical}pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;color:#bccfe6}.logs{font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap;max-height:240px;overflow:auto;background:#09111e;color:#b6c9dd;padding:18px;border:1px solid var(--line);border-radius:8px}fieldset{border:1px solid var(--line);border-radius:8px;padding:20px;margin:24px 0 0}legend{font-size:14px;color:#a5c9c5;padding:0 8px}fieldset .hint{margin:15px 0 0}footer{text-align:center;font-size:12px;color:#8396ad;padding:4px 20px 25px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#d8f3ed;color:#123b34;padding:12px 22px;border-radius:9px;box-shadow:0 5px 30px #0008;z-index:10}[hidden]{display:none!important}@media(max-width:800px){.fields{grid-template-columns:1fr 1fr}.json-grid,.result-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card-header{align-items:flex-start}.card-header>span{max-width:45%;text-align:right}}@media(max-width:480px){.container{padding:18px 12px}.card{padding:17px}.header{padding-top:10px}h1{font-size:26px}.fields{grid-template-columns:1fr}.toolbar{gap:8px}button{padding:9px 13px}.check{padding-top:0}.brand{font-size:10px}.card-header{gap:8px}h2{font-size:16px}.stat{padding:13px}.stat strong{font-size:21px}.board{gap:4px;padding:7px}.json-grid textarea{min-height:220px}fieldset{padding:13px}}
 .result-grid-single{grid-template-columns:minmax(0,1fr)}
 .result-actions{display:flex;align-items:center;gap:12px}
 .board-panel{width:100%;max-width:600px;margin:0 auto}.board{width:100%;max-width:600px;margin:0 auto 13px}
+.cell{container-type:inline-size}
+.cell b{font-size:13px;font-size:clamp(10px,29cqi,17px);line-height:1.2;text-align:center;text-wrap:balance}
+.cell.multiplier b{font-size:clamp(10px,24cqi,18px)}
+@container (max-width:70px){.cell b.long-name{max-width:2em}}
 .config-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:4px 0 16px}
 .config-tab{border-radius:8px 8px 0 0;padding:9px 16px}
 .config-tab.active{color:var(--accent);border-color:var(--accent);background:#10252d}
 .config-tab-panel{padding:4px 0}
-.config-tab-panel[hidden],.custom-config-panel[hidden]{display:none}
-.custom-config-panel{display:grid;gap:14px;margin-top:14px}
-.custom-config-panel textarea{resize:vertical;min-height:180px;font-size:13px;line-height:1.5}
+.config-tab-panel[hidden]{display:none}
 .free-toggle{display:flex;flex-direction:row;align-items:center;gap:9px;width:fit-content}.free-toggle input{width:17px;height:17px;accent-color:var(--accent)}
 .frame-selectors{display:flex;align-items:center;gap:12px}.frame-selectors label{display:flex;flex-direction:row;align-items:center;gap:7px;font-size:13px}.frame-selectors select{width:auto;min-width:100px;padding:7px 30px 7px 10px;font-size:13px}
 @media(max-width:480px){.frame-selectors{gap:7px}.frame-selectors label{gap:4px}.frame-selectors select{min-width:80px}}
+.verification-options{margin:18px 0 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.cell.empty-cell{background:#09111d;border-style:dashed;border-color:#1c2a3e}
+@media(max-width:480px){.verification-options{grid-template-columns:1fr}}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mode-field{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#b4c4dc}.mode-value{padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#0a1322;color:#d9e8fa;font-size:16px}
+.range-scroll{overflow:auto}.range-table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+.range-table th,.range-table td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}.range-table th{color:var(--muted)}
 </style>
 </head>
 <body>
   <main class="container">
-    <header class="header"><div class="brand">GATES OF OLYMPUS <span>公平性验证</span></div><h1>游戏结果验证器</h1><p>使用开奖哈希和符号权重，复算盘面符号与连消过程。</p><div class="version">SHA-256 全摘要归一化 · 单哈希序号派生 · 6 × 5 盘面</div></header>
+    <header class="header"><div class="brand">公平性验证</div><h1>游戏结果验证器</h1><p>使用开奖哈希和符号权重，复算盘面符号与连消过程。</p><div class="version">SHA-256 全摘要归一化 · 单哈希序号派生 · 6 × 5 盘面</div></header>
     <section class="card toolbar-card" aria-label="操作">
       <div class="toolbar"><button id="run" class="primary">运行验证</button><button id="clear" class="danger">清除结果</button><button id="reset">重置输入</button><button id="toggle-code">展开算法</button><button id="copy">复制算法</button></div>
       <details id="code-panel"><summary>JavaScript 验证算法 <span>可编辑 · 本次复算使用已加载算法</span></summary><textarea id="code" spellcheck="false" aria-label="验证算法源码"></textarea></details>
@@ -35,32 +43,27 @@
           <button id="tab-config" class="config-tab" type="button" role="tab" aria-selected="false">验证配置</button>
         </div>
         <div id="hash-panel" class="config-tab-panel" role="tabpanel">
-          <label class="wide">开奖哈希（64 位 Hex）<input id="hash" class="mono" placeholder="粘贴本次旋转使用的原始开奖哈希" autocomplete="off" spellcheck="false" required><small>保留原始大小写，不对哈希字符串做转换。</small></label>
-          <label class="free-toggle wide"><input id="free" type="checkbox"> 本哈希用于免费局</label>
-          <p class="hint wide">开启后使用免费局的符号权重和 FREE 倍率组进行复算。</p>
+          <label class="wide">开奖哈希（64 位 Hex）<input id="hash" class="mono" placeholder="粘贴本局使用的原始开奖哈希" autocomplete="off" spellcheck="false" required><small>保留原始大小写，不对哈希字符串做转换。</small></label>
+          <div class="fields verification-options">
+            <div class="mode-field"><span>验证模式</span><span id="mode" class="mode-value" aria-live="polite"></span><small>由链接参数指定。</small></div>
+            <label id="free-count-field" hidden>复算免费局数<input id="free-count" type="number" min="1" max="100" value="15" step="1"><small>按实际局数填写，支持 15、16、17 局及追加后的局数，最多 100 局。</small></label>
+          </div>
+          <p id="mode-hint" class="hint wide"></p>
         </div>
         <div id="config-panel" class="config-tab-panel" role="tabpanel" hidden>
-          <label>选择验证配置
-            <select id="config-source">
-              <option value="builtin">内置配置（版本 2.0.0）</option>
-              <option value="custom">导入自定义配置</option>
-            </select>
-          </label>
-          <div id="custom-config-panel" class="custom-config-panel" hidden>
-            <label>配置 JSON 文件<input id="config-file" type="file" accept=".json,application/json"></label>
-            <label>配置 JSON<textarea id="custom-config" class="mono" rows="8" placeholder="选择 JSON 文件，或粘贴完整配置 /goo/config 回包"></textarea></label>
-          </div>
-          <p id="config-version" class="hint">当前使用内置配置：2.0.0</p>
+          <p id="config-version" class="hint">当前使用配置：配置1</p>
+          <details><summary>当前模式的符号区间</summary><div class="range-scroll"><table class="range-table"><thead><tr><th>ID</th><th>符号</th><th>权重</th><th>命中区间</th><th>概率</th></tr></thead><tbody id="ranges"></tbody></table></div></details>
         </div>
+        <p id="config-fallback" class="hint" hidden></p>
         <div id="notice" class="notice" role="status">准备就绪。填写开奖哈希后，点击“运行验证”。</div>
       </section>
     </form>
     <section class="card" aria-labelledby="result-heading"><div class="card-header"><h2 id="result-heading">验证结果</h2><span id="result-state">尚未运行</span></div>
       <div id="empty" class="empty"><div class="empty-icon">#</div><p>每个结果，都可以从哈希重新计算。</p><small>运行后在这里查看复算盘面和连消过程。</small></div>
-      <div id="results" hidden><div class="stats" id="stats"></div><div class="result-grid result-grid-single"><div class="board-panel"><div class="board-top"><h3>盘面复算</h3><div class="frame-selectors"><label for="spin-select">转<select id="spin-select"></select></label><label for="round-select">回合<select id="round-select"></select></label></div></div><div class="board" id="board" role="group" aria-label="六列五行盘面"></div><p class="hint" id="frame-info"></p><p class="hint">按屏幕从上到下、从左到右展示。格子编号 position = column × 5 + row。高亮为下一步消除的格子。</p></div></div><!--
+      <div id="results" hidden><div class="stats" id="stats"></div><div class="result-grid result-grid-single"><div class="board-panel"><div class="board-top"><h3>盘面复算</h3><div class="frame-selectors"><label for="spin-select">局<select id="spin-select"></select></label><label for="round-select">回合<select id="round-select"></select></label></div></div><div class="board" id="board" role="group" aria-label="六列五行盘面"></div><p class="hint" id="frame-info"></p><p class="hint">按屏幕从上到下、从左到右展示。格子编号 position = column × 5 + row。高亮为下一步消除的格子。</p></div></div><!--
       <div class="settlement"><h3>结算详情</h3><dl id="settlement"></dl></div>
       <div class="comparison"><h3>原始结果比对</h3><p id="comparison-summary"></p><div id="differences"></div></div>
-      --><!-- <details><summary>盘面复算数据（JSON）</summary><pre id="result-json"></pre></details> --></div>
+      --><details><summary>盘面复算数据（JSON）</summary><pre id="result-json"></pre></details></div>
     </section>
     <section class="card"><div class="card-header"><h2>运行日志与哈希追踪</h2><button id="clear-log" type="button">清空日志</button></div><div id="logs" class="logs" role="log" aria-live="polite">点击“运行验证”查看计算过程。</div><details id="trace-panel"><summary>逐次 SHA-256 派生明细</summary><pre id="trace"></pre></details></section>
   </main><div id="toast" role="status" hidden></div>
@@ -80,73 +83,10 @@
     30000000
   ],
   "bigWinThreshold": 1000000000,
+  "id": "1",
   "jumpNumber": 20,
   "multipliers": {
-    "ante": {
-      "ANTE_1": [
-        {
-          "value": 2,
-          "weight": 45000
-        },
-        {
-          "value": 3,
-          "weight": 25000
-        },
-        {
-          "value": 4,
-          "weight": 12000
-        },
-        {
-          "value": 5,
-          "weight": 7000
-        },
-        {
-          "value": 6,
-          "weight": 4000
-        },
-        {
-          "value": 8,
-          "weight": 2500
-        },
-        {
-          "value": 10,
-          "weight": 1500
-        },
-        {
-          "value": 12,
-          "weight": 800
-        },
-        {
-          "value": 15,
-          "weight": 400
-        },
-        {
-          "value": 20,
-          "weight": 200
-        },
-        {
-          "value": 25,
-          "weight": 100
-        },
-        {
-          "value": 50,
-          "weight": 50
-        },
-        {
-          "value": 100,
-          "weight": 20
-        },
-        {
-          "value": 250,
-          "weight": 10
-        },
-        {
-          "value": 500,
-          "weight": 5
-        }
-      ]
-    },
-    "free": [
+    "FREE": [
       {
         "value": 2,
         "weight": 45000
@@ -208,7 +148,7 @@
         "weight": 5
       }
     ],
-    "normal": [
+    "STANDARD": [
       {
         "value": 2,
         "weight": 45646
@@ -272,192 +212,110 @@
     ]
   },
   "symbols": {
-    "anteDefinitions": {
-      "ANTE_1": [
-        {
-          "code": "BLUE",
-          "id": 0,
-          "payout": [
-            0.25,
-            0.75,
-            2.0
-          ],
-          "weight": 17929
-        },
-        {
-          "code": "GREEN",
-          "id": 1,
-          "payout": [
-            0.4,
-            0.9,
-            4.0
-          ],
-          "weight": 17929
-        },
-        {
-          "code": "YELLOW",
-          "id": 2,
-          "payout": [
-            0.5,
-            1.0,
-            5.0
-          ],
-          "weight": 14941
-        },
-        {
-          "code": "PURPLE",
-          "id": 3,
-          "payout": [
-            0.8,
-            1.2,
-            8.0
-          ],
-          "weight": 12949
-        },
-        {
-          "code": "RED",
-          "id": 4,
-          "payout": [
-            1.0,
-            1.5,
-            10.0
-          ],
-          "weight": 11953
-        },
-        {
-          "code": "CHALICE",
-          "id": 5,
-          "payout": [
-            1.5,
-            2.0,
-            12.0
-          ],
-          "weight": 7969
-        },
-        {
-          "code": "RING",
-          "id": 6,
-          "payout": [
-            2.0,
-            5.0,
-            15.0
-          ],
-          "weight": 5976
-        },
-        {
-          "code": "HOURGLASS",
-          "id": 7,
-          "payout": [
-            2.5,
-            10.0,
-            25.0
-          ],
-          "weight": 4980
-        },
-        {
-          "code": "CROWN",
-          "id": 8,
-          "payout": [
-            10.0,
-            25.0,
-            50.0
-          ],
-          "weight": 3984
-        },
-        {
-          "code": "SCATTER",
-          "id": 9,
-          "payout": [],
-          "weight": 1046
-        },
-        {
-          "code": "MULTIPLIER",
-          "id": 10,
-          "payout": [],
-          "weight": 344
-        }
-      ]
-    },
     "definitions": [
       {
         "code": "BLUE",
         "id": 0,
         "payout": [
-          0.25,
-          0.75,
-          2.0
+          0.4,
+          0.6,
+          1.2
         ],
-        "weight": 17798
+        "rangeEnd": 18379,
+        "rangeStart": 0,
+        "totalWeight": 100000,
+        "weight": 18380
       },
       {
         "code": "GREEN",
         "id": 1,
         "payout": [
-          0.4,
-          0.9,
-          4.0
+          0.55,
+          0.75,
+          1.5
         ],
-        "weight": 17798
+        "rangeEnd": 36183,
+        "rangeStart": 18380,
+        "totalWeight": 100000,
+        "weight": 17804
       },
       {
         "code": "YELLOW",
         "id": 2,
         "payout": [
-          0.5,
+          0.85,
           1.0,
-          5.0
+          3.0
         ],
-        "weight": 14832
+        "rangeEnd": 51019,
+        "rangeStart": 36184,
+        "totalWeight": 100000,
+        "weight": 14836
       },
       {
         "code": "PURPLE",
         "id": 3,
         "payout": [
-          0.8,
           1.2,
-          8.0
+          2.0,
+          8.5
         ],
-        "weight": 12854
+        "rangeEnd": 63876,
+        "rangeStart": 51020,
+        "totalWeight": 100000,
+        "weight": 12857
       },
       {
         "code": "RED",
         "id": 4,
         "payout": [
-          1.0,
-          1.5,
+          2.0,
+          2.5,
           10.0
         ],
-        "weight": 11865
+        "rangeEnd": 75744,
+        "rangeStart": 63877,
+        "totalWeight": 100000,
+        "weight": 11868
       },
       {
         "code": "CHALICE",
         "id": 5,
         "payout": [
-          1.5,
-          2.0,
+          2.5,
+          3.0,
           12.0
         ],
-        "weight": 7910
+        "rangeEnd": 83656,
+        "rangeStart": 75745,
+        "totalWeight": 100000,
+        "weight": 7912
       },
       {
         "code": "RING",
         "id": 6,
         "payout": [
-          2.0,
-          5.0,
+          3.0,
+          6.0,
           15.0
         ],
-        "weight": 5933
+        "rangeEnd": 89590,
+        "rangeStart": 83657,
+        "totalWeight": 100000,
+        "weight": 5934
       },
       {
         "code": "HOURGLASS",
         "id": 7,
         "payout": [
-          2.5,
+          6.0,
           10.0,
           25.0
         ],
-        "weight": 4944
+        "rangeEnd": 94535,
+        "rangeStart": 89591,
+        "totalWeight": 100000,
+        "weight": 4945
       },
       {
         "code": "CROWN",
@@ -467,19 +325,32 @@
           25.0,
           50.0
         ],
-        "weight": 3955
+        "rangeEnd": 98491,
+        "rangeStart": 94536,
+        "totalWeight": 100000,
+        "weight": 3956
       },
       {
         "code": "SCATTER",
         "id": 9,
-        "payout": [],
-        "weight": 1770
+        "payout": [
+          3.0,
+          5.0,
+          100.0
+        ],
+        "rangeEnd": 99691,
+        "rangeStart": 98492,
+        "totalWeight": 100000,
+        "weight": 1200
       },
       {
         "code": "MULTIPLIER",
         "id": 10,
         "payout": [],
-        "weight": 341
+        "rangeEnd": 99999,
+        "rangeStart": 99692,
+        "totalWeight": 100000,
+        "weight": 308
       }
     ],
     "freeDefinitions": [
@@ -487,139 +358,310 @@
         "code": "BLUE",
         "id": 0,
         "payout": [
-          0.25,
-          0.75,
-          2.0
+          0.2516,
+          0.7547,
+          2.0126
         ],
-        "weight": 17232
+        "rangeEnd": 17198,
+        "rangeStart": 0,
+        "totalWeight": 100000,
+        "weight": 17199
       },
       {
         "code": "GREEN",
         "id": 1,
         "payout": [
-          0.4,
-          0.9,
-          4.0
+          0.4025,
+          0.9057,
+          4.0251
         ],
-        "weight": 17232
+        "rangeEnd": 34391,
+        "rangeStart": 17199,
+        "totalWeight": 100000,
+        "weight": 17193
       },
       {
         "code": "YELLOW",
         "id": 2,
         "payout": [
-          0.5,
-          1.0,
-          5.0
+          0.5031,
+          1.0063,
+          5.0314
         ],
-        "weight": 14360
+        "rangeEnd": 48718,
+        "rangeStart": 34392,
+        "totalWeight": 100000,
+        "weight": 14327
       },
       {
         "code": "PURPLE",
         "id": 3,
         "payout": [
-          0.8,
-          1.2,
-          8.0
+          0.805,
+          1.2075,
+          8.0502
         ],
-        "weight": 12446
+        "rangeEnd": 61135,
+        "rangeStart": 48719,
+        "totalWeight": 100000,
+        "weight": 12417
       },
       {
         "code": "RED",
         "id": 4,
         "payout": [
-          1.0,
-          1.5,
-          10.0
+          1.0063,
+          1.5094,
+          10.0628
         ],
-        "weight": 11488
+        "rangeEnd": 72597,
+        "rangeStart": 61136,
+        "totalWeight": 100000,
+        "weight": 11462
       },
       {
         "code": "CHALICE",
         "id": 5,
         "payout": [
-          1.5,
-          2.0,
-          12.0
+          1.5094,
+          2.0126,
+          12.0754
         ],
-        "weight": 7659
+        "rangeEnd": 80238,
+        "rangeStart": 72598,
+        "totalWeight": 100000,
+        "weight": 7641
       },
       {
         "code": "RING",
         "id": 6,
         "payout": [
-          2.0,
-          5.0,
-          15.0
+          2.0126,
+          5.0314,
+          15.0942
         ],
-        "weight": 5744
+        "rangeEnd": 85969,
+        "rangeStart": 80239,
+        "totalWeight": 100000,
+        "weight": 5731
       },
       {
         "code": "HOURGLASS",
         "id": 7,
         "payout": [
-          2.5,
-          10.0,
-          25.0
+          2.5157,
+          10.0628,
+          25.157
         ],
-        "weight": 4787
+        "rangeEnd": 90744,
+        "rangeStart": 85970,
+        "totalWeight": 100000,
+        "weight": 4775
       },
       {
         "code": "CROWN",
         "id": 8,
         "payout": [
-          10.0,
-          25.0,
-          50.0
+          10.0628,
+          25.157,
+          50.314
         ],
-        "weight": 3830
+        "rangeEnd": 94565,
+        "rangeStart": 90745,
+        "totalWeight": 100000,
+        "weight": 3821
       },
       {
         "code": "SCATTER",
         "id": 9,
-        "payout": [],
-        "weight": 957
+        "payout": [
+          3.0,
+          5.0,
+          100.0
+        ],
+        "rangeEnd": 95562,
+        "rangeStart": 94566,
+        "totalWeight": 100000,
+        "weight": 997
       },
       {
         "code": "MULTIPLIER",
         "id": 10,
         "payout": [],
-        "weight": 4265
+        "rangeEnd": 99999,
+        "rangeStart": 95563,
+        "totalWeight": 100000,
+        "weight": 4437
       }
     ],
+    "groupDefinitions": {
+      "ANTE": [
+        {
+          "code": "BLUE",
+          "id": 0,
+          "payout": [
+            0.2516,
+            0.7547,
+            2.0126
+          ],
+          "rangeEnd": 17831,
+          "rangeStart": 0,
+          "totalWeight": 100000,
+          "weight": 17832
+        },
+        {
+          "code": "GREEN",
+          "id": 1,
+          "payout": [
+            0.4025,
+            0.9057,
+            4.0251
+          ],
+          "rangeEnd": 35658,
+          "rangeStart": 17832,
+          "totalWeight": 100000,
+          "weight": 17827
+        },
+        {
+          "code": "YELLOW",
+          "id": 2,
+          "payout": [
+            0.5031,
+            1.0063,
+            5.0314
+          ],
+          "rangeEnd": 50513,
+          "rangeStart": 35659,
+          "totalWeight": 100000,
+          "weight": 14855
+        },
+        {
+          "code": "PURPLE",
+          "id": 3,
+          "payout": [
+            0.805,
+            1.2075,
+            8.0502
+          ],
+          "rangeEnd": 63388,
+          "rangeStart": 50514,
+          "totalWeight": 100000,
+          "weight": 12875
+        },
+        {
+          "code": "RED",
+          "id": 4,
+          "payout": [
+            1.0063,
+            1.5094,
+            10.0628
+          ],
+          "rangeEnd": 75272,
+          "rangeStart": 63389,
+          "totalWeight": 100000,
+          "weight": 11884
+        },
+        {
+          "code": "CHALICE",
+          "id": 5,
+          "payout": [
+            1.5094,
+            2.0126,
+            12.0754
+          ],
+          "rangeEnd": 83195,
+          "rangeStart": 75273,
+          "totalWeight": 100000,
+          "weight": 7923
+        },
+        {
+          "code": "RING",
+          "id": 6,
+          "payout": [
+            2.0126,
+            5.0314,
+            15.0942
+          ],
+          "rangeEnd": 89136,
+          "rangeStart": 83196,
+          "totalWeight": 100000,
+          "weight": 5941
+        },
+        {
+          "code": "HOURGLASS",
+          "id": 7,
+          "payout": [
+            2.5157,
+            10.0628,
+            25.157
+          ],
+          "rangeEnd": 94087,
+          "rangeStart": 89137,
+          "totalWeight": 100000,
+          "weight": 4951
+        },
+        {
+          "code": "CROWN",
+          "id": 8,
+          "payout": [
+            10.0628,
+            25.157,
+            50.314
+          ],
+          "rangeEnd": 98047,
+          "rangeStart": 94088,
+          "totalWeight": 100000,
+          "weight": 3960
+        },
+        {
+          "code": "SCATTER",
+          "id": 9,
+          "payout": [
+            3.0,
+            5.0,
+            100.0
+          ],
+          "rangeEnd": 99089,
+          "rangeStart": 98048,
+          "totalWeight": 100000,
+          "weight": 1042
+        },
+        {
+          "code": "MULTIPLIER",
+          "id": 10,
+          "payout": [],
+          "rangeEnd": 99999,
+          "rangeStart": 99090,
+          "totalWeight": 100000,
+          "weight": 910
+        }
+      ]
+    },
     "multiplierSymbolId": 10,
     "scatterInitialSpins": {
+      "3": 0,
       "4": 15,
       "5": 16,
       "6": 17
     },
     "scatterPayout": {
+      "3": 0.0,
       "4": 3.0,
       "5": 5.0,
       "6": 100.0
     },
     "scatterRetriggerSpins": {
-      "4": 5,
-      "5": 6,
-      "6": 7
+      "3": 5,
+      "4": 6,
+      "5": 7,
+      "6": 8
     },
     "scatterSymbolId": 9
   },
   "version": "2.0.0",
   "wager": {
-    "anteModes": {
-      "ANTE_1": {
-        "canTriggerBonus": true,
-        "costFactor": 1.25
-      },
-      "STANDARD": {
-        "canTriggerBonus": true,
-        "costFactor": 1.0
-      }
-    },
-    "maxWinMultiplier": 500,
-    "purchaseModes": {
-      "FREE_1": 100.0
-    }
+    "maxWinAmount": 5000000000,
+    "purchaseFreeFactor": 100.0
   }
 };
 </script><script id="engine-source">/* Hash-window verifier: generate one board and replay symbol cascades. */
@@ -634,23 +676,45 @@
     return Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, '0')).join('');
   }
 
-  function symbolsFor(config, free) {
-    const freeSymbols = config?.symbols?.freeDefinitions;
-    return free && Array.isArray(freeSymbols) && freeSymbols.length
-      ? freeSymbols : config?.symbols?.definitions;
+  function modeOf(value) {
+    if (value === true || value === 'true') return 'FREE';
+    if (value === false || value == null) return 'STANDARD';
+    const mode = String(value).toUpperCase();
+    if (!['STANDARD', 'ANTE', 'PURCHASE', 'FREE'].includes(mode)) throw Error('请选择有效的验证模式');
+    return mode;
   }
 
-  function multipliersFor(config, free) {
+  function symbolsFor(config, mode = 'STANDARD') {
+    mode = modeOf(mode);
+    const freeSymbols = config?.symbols?.freeDefinitions;
+    if (mode === 'FREE' && Array.isArray(freeSymbols) && freeSymbols.length) return freeSymbols;
+    return mode === 'ANTE' ? (config?.symbols?.groupDefinitions?.ANTE || config?.symbols?.definitions)
+      : config?.symbols?.definitions;
+  }
+
+  function multipliersFor(config, mode = 'STANDARD') {
     const groups = config?.multipliers || {};
     const standard = groups.STANDARD || groups.NORMAL || groups.normal;
-    return free ? (groups.FREE || groups.free || standard) : standard;
+    return modeOf(mode) === 'FREE' ? (groups.FREE || groups.free || standard) : standard;
   }
 
-  function validateConfig(config, free = false) {
-    const symbols = symbolsFor(config, free);
-    const multipliers = multipliersFor(config, free);
+  function weightRanges(config, mode = 'STANDARD') {
+    const symbols = symbolsFor(config, mode);
+    const totalWeight = symbols.reduce((sum, symbol) => sum + symbol.weight, 0);
+    let cursor = 0;
+    return symbols.map(symbol => {
+      const range = { ...symbol, rangeStart: cursor, rangeEnd: cursor + symbol.weight - 1, totalWeight };
+      cursor = range.rangeEnd + 1;
+      return range;
+    });
+  }
+
+  function validateConfig(config, mode = 'STANDARD') {
+    mode = modeOf(mode);
+    const symbols = symbolsFor(config, mode);
+    const multipliers = multipliersFor(config, mode);
     if (!Array.isArray(symbols) || !Array.isArray(multipliers)) {
-      throw Error('配置缺少' + (free ? '免费局' : '普通局') + '符号权重或倍率权重');
+      throw Error('配置缺少 ' + mode + ' 符号权重或倍率权重');
     }
 
     const { scatterSymbolId, multiplierSymbolId } = config.symbols;
@@ -662,7 +726,7 @@
       if (!items.length) throw Error(label + '不能为空');
       let total = 0;
       for (const item of items) {
-        if (!Number.isFinite(item.weight) || item.weight < 0) throw Error(label + '权重必须是非负有限数');
+        if (!Number.isSafeInteger(item.weight) || item.weight < 0 || item.weight > 2147483647) throw Error(label + '权重必须是非负整数');
         total += item.weight;
       }
       if (!Number.isFinite(total) || total <= 0) throw Error(label + '权重总和必须为正有限数');
@@ -676,6 +740,17 @@
     }
     if (!ids.has(scatterSymbolId) || !ids.has(multiplierSymbolId)) throw Error('符号表缺少 Scatter 或倍率符号');
     validateWeights(symbols, '符号表');
+    // 新版配置使用闭区间，旧版使用左闭右开区间。同一张符号表须保持一致。
+    const ranges = weightRanges(config, mode);
+    const firstEnd = symbols.findIndex(symbol => symbol.rangeEnd != null);
+    const legacyExclusive = firstEnd >= 0 && symbols[firstEnd].rangeEnd === ranges[firstEnd].rangeEnd + 1;
+    for (const [index, range] of ranges.entries()) {
+      const symbol = symbols[index];
+      for (const key of ['rangeStart', 'rangeEnd', 'totalWeight']) {
+        const expected = key === 'rangeEnd' && legacyExclusive ? range.rangeEnd + 1 : range[key];
+        if (symbol[key] != null && symbol[key] !== expected) throw Error('符号 ' + symbol.id + ' 的 ' + key + ' 与当前权重不一致');
+      }
+    }
 
     for (const multiplier of multipliers) {
       if (!Number.isSafeInteger(multiplier.value) || multiplier.value < 1) throw Error('倍率值必须是正整数');
@@ -685,21 +760,23 @@
   }
 
   async function simulate(config, input, hashFn = sha256) {
-    const free = input?.free === true || input?.free === 'true';
-    const currentConfig = validateConfig(config, free);
+    const mode = modeOf(input?.mode ?? (input?.free === true || input?.free === 'true'));
+    const currentConfig = validateConfig(config, mode);
     const hash = input?.hash;
     if (typeof hash !== 'string' || !/^[a-fA-F0-9]{64}$/.test(hash)) {
       throw Error('开奖哈希必须是 64 位十六进制字符');
     }
     const firstIndex = input?.startIndex ?? 1;
-    if (!Number.isSafeInteger(firstIndex) || firstIndex < 1) throw Error('哈希序号必须是正整数');
+    if (!Number.isSafeInteger(firstIndex) || firstIndex < 1 || firstIndex > 2147480617) throw Error('起始符号序号必须是 1 到 2147480617 的整数');
 
-    const symbols = symbolsFor(currentConfig, free);
-    const multipliers = multipliersFor(currentConfig, free);
+    const symbols = symbolsFor(currentConfig, mode);
+    const multipliers = multipliersFor(currentConfig, mode);
     const scatterId = currentConfig.symbols.scatterSymbolId;
     const multiplierId = currentConfig.symbols.multiplierSymbolId;
     const symbolWeights = symbols.map(symbol => symbol.weight);
     const multiplierWeights = multipliers.map(multiplier => multiplier.weight);
+    const symbolTotal = symbolWeights.reduce((sum, weight) => sum + weight, 0);
+    const multiplierTotal = multiplierWeights.reduce((sum, weight) => sum + weight, 0);
     const trace = [];
 
     async function normalized(value, kind, index) {
@@ -709,13 +786,31 @@
       return normalizedValue;
     }
 
-    function pick(items, weights, value) {
-      let roll = value * weights.reduce((sum, weight) => sum + weight, 0);
-      for (let index = 0; index < items.length; index++) {
-        roll -= weights[index];
-        if (roll < 0) return items[index];
+    function pickSymbol(value) {
+      const roll = value * symbolTotal;
+      let remaining = roll, start = 0;
+      for (let index = 0; index < symbols.length; index++) {
+        const end = start + symbolWeights[index];
+        remaining -= symbolWeights[index];
+        if (remaining < 0) return { symbol: symbols[index], roll, start, end };
+        start = end;
       }
-      return items[items.length - 1];
+      return { symbol: symbols[symbols.length - 1], roll, start: 0, end: 0 };
+    }
+
+    function pickMultiplier(hit) {
+      const width = hit.end - hit.start;
+      if (width <= 0 || multiplierTotal <= 0) throw Error('倍率符号及倍率池区间必须大于 0');
+      const relative = (hit.roll - hit.start) / width;
+      let remaining = relative * multiplierTotal, cumulative = 0, childStart = hit.start;
+      for (let index = 0; index < multipliers.length; index++) {
+        cumulative += multiplierWeights[index];
+        const childEnd = hit.start + width * cumulative / multiplierTotal;
+        remaining -= multiplierWeights[index];
+        if (remaining < 0) return { value: multipliers[index].value, rangeStart: childStart, rangeEnd: childEnd, relative };
+        childStart = childEnd;
+      }
+      return { value: multipliers[0].value, fallback: true, relative };
     }
 
     const makeCell = (position, symbolId, multiplier = null) => ({
@@ -738,25 +833,33 @@
           if (board[position]) continue;
 
           const index = nextIndex++;
-          const symbol = pick(symbols, symbolWeights, await normalized(hash + index, 'symbol', index));
-          const multiplier = symbol.id === multiplierId
-            ? pick(multipliers, multiplierWeights, await normalized(hash + ':multiplier:' + index, 'multiplier', index)).value
-            : null;
-          board[position] = makeCell(position, symbol.id, multiplier);
+          const hit = pickSymbol(await normalized(hash + index, 'symbol', index));
+          const multiplier = hit.symbol.id === multiplierId ? pickMultiplier(hit) : null;
+          Object.assign(trace[trace.length - 1], { roll: hit.roll, totalWeight: symbolTotal,
+            rangeStart: hit.start, rangeEnd: hit.end - 1, symbolId: hit.symbol.id, multiplier });
+          board[position] = makeCell(position, hit.symbol.id, multiplier ? multiplier.value : null);
         }
       }
     }
 
     const countSymbol = symbolId => board.reduce((count, cell) => count + (cell.symbolId === symbolId ? 1 : 0), 0);
     await fillEmptyCells();
+    if (mode === 'PURCHASE') {
+      const first = board[0], second = board[5];
+      board = board.map((_, position) => makeCell(position, 999));
+      board[2] = makeCell(2, first.symbolId, first.multiplier);
+      board[27] = makeCell(27, second.symbolId, second.multiplier);
+      for (const position of [7, 12, 17, 22]) board[position] = makeCell(position, scatterId);
+    }
 
     const initialBoard = snapshot();
     const cascades = [];
+    let scatterCount = countSymbol(scatterId);
     for (let cascadeIndex = 1; cascadeIndex <= 100; cascadeIndex++) {
       // Eight or more matching non-special symbols trigger a removal cascade.
       const winningIds = new Set(
-        symbols
-          .filter(symbol => symbol.id !== scatterId && symbol.id !== multiplierId && countSymbol(symbol.id) >= 8)
+        currentConfig.symbols.definitions
+          .filter(symbol => symbol.id !== 999 && symbol.id !== scatterId && symbol.id !== multiplierId && countSymbol(symbol.id) >= 8)
           .map(symbol => symbol.id)
       );
       if (!winningIds.size) break;
@@ -782,6 +885,7 @@
       }
 
       await fillEmptyCells();
+      scatterCount = Math.max(scatterCount, countSymbol(scatterId));
       cascades.push({
         index: cascadeIndex,
         boardBefore,
@@ -805,13 +909,21 @@
     }
 
     return {
-      result: { initialBoard, cascades, finalBoard, nextIndex },
+      result: { initialBoard, cascades, finalBoard, nextIndex, scatterCount,
+        multiplierSum: finalBoard.reduce((sum, cell) => sum + (cell.symbolId === multiplierId ? cell.multiplier : 0), 0) },
       frames,
       trace
     };
   }
 
-  root.GameVerifier = { simulate, sha256, validateConfig };
+  /** 免费局从同一 Hash 的触发盘结束处继续。 */
+  async function simulateTrigger(config, input, hashFn = sha256) {
+    const mode = modeOf(input.triggerMode || 'STANDARD');
+    if (mode === 'FREE') throw Error('触发盘类型不能为FREE');
+    return simulate(config, { hash: input.hash, mode, startIndex: 1 }, hashFn);
+  }
+
+  root.GameVerifier = { simulate, simulateTrigger, sha256, validateConfig, symbolsFor, multipliersFor, weightRanges };
   if (typeof module !== 'undefined') module.exports = root.GameVerifier;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 </script><script>'use strict';
@@ -819,44 +931,77 @@ const $ = id => document.getElementById(id);
 const V = GameVerifier;
 let last = null, activeConfig = null, toastTimer;
 let algorithmSource = '';
-function selectedConfigSource() {
-  if ($('config-source').value === 'builtin') return window.OlympusVerificationConfig;
-  const parsed = JSON.parse($('custom-config').value);
-  return parsed && parsed.data && !Array.isArray(parsed.data) ? parsed.data : parsed;
-}
-function symbolsFor(config, free) {
-  const freeSymbols = config?.symbols?.freeDefinitions;
-  return free && Array.isArray(freeSymbols) && freeSymbols.length
-    ? freeSymbols : config?.symbols?.definitions;
-}
-function multipliersFor(config, free) {
-  const groups = config?.multipliers || {};
-  const standard = groups.STANDARD || groups.NORMAL || groups.normal;
-  return free ? (groups.FREE || groups.free || standard) : standard;
-}
+let freeCountEdited = false;
+const modeLabels = { STANDARD: '普通局 STANDARD', FREE: '免费局 FREE' };
+const params = new URLSearchParams(window.location.search);
+const requestedConfigId = params.get('configId')?.trim();
+const verificationMode = /^(true|1|yes)$/i.test(params.get('free') || '') ? 'FREE' : 'STANDARD';
+const symbolsFor = V.symbolsFor;
+const multipliersFor = V.multipliersFor;
 function configValue() {
-  if (!window.OlympusVerificationConfig) throw Error('验证器内置配置未加载');
-  return V.validateConfig(JSON.parse(JSON.stringify(selectedConfigSource())), $('free').checked);
+  const config = window.OlympusVerificationConfig;
+  if (!config) throw Error('验证器内置配置未加载');
+  return V.validateConfig(JSON.parse(JSON.stringify(config)), verificationMode);
 }
-function weightConfigSource(config, free = $('free').checked) {
+function weightConfigSource(config, mode = verificationMode) {
   const weights = {
-    spinType: free ? 'FREE' : 'STANDARD',
-    symbols: symbolsFor(config, free).map(({id, code, weight}) => ({id, code, weight})),
-    multipliers: multipliersFor(config, free).map(({value, weight}) => ({value, weight}))
+    spinType: mode,
+    symbols: V.weightRanges(config, mode).map(({id, code, weight, rangeStart, rangeEnd, totalWeight}) => ({id, code, weight, rangeStart, rangeEnd, totalWeight})),
+    multipliers: multipliersFor(config, mode).map(({value, weight}) => ({value, weight})),
+    multiplierRule: '使用同一符号Hash在倍率符号父区间内的位置，按倍率权重划分子区间；不再生成独立倍率Hash'
   };
   return '// 当前选择的符号与倍率权重配置\nconst verificationWeights = '
     + JSON.stringify(weights, null, 2) + ';\n\n';
 }
+function updateModeUI() {
+  const mode = verificationMode;
+  $('mode').textContent = modeLabels[mode];
+  $('free-count-field').hidden = mode !== 'FREE';
+  $('mode-hint').textContent = mode === 'FREE'
+    ? '先复算普通局触发盘，再用同一开奖哈希接续复算指定局数的免费局。请将追加的局数计入总数。'
+    : '复算普通局的盘面及连消过程。';
+}
+const symbolNames = new Map([
+  ['BLUE', '匕首'], ['GREEN', '格洛克'], ['YELLOW', '震爆手雷'],
+  ['PURPLE', '生化试剂'], ['RED', '保护伞'], ['CHALICE', '佣兵'],
+  ['RING', '特警'], ['HOURGLASS', '利昂'], ['CROWN', '珂来尔'],
+  ['SCATTER', '八呎夫人'], ['MULTIPLIER', '倍率']
+]);
+function symbolName(symbol) {
+  return symbolNames.get(symbol.code) ?? symbol.code ?? String(symbol.id);
+}
+function renderRanges(config) {
+  $('ranges').replaceChildren();
+  for (const symbol of V.weightRanges(config, verificationMode)) {
+    const row = document.createElement('tr');
+    for (const value of [symbol.id, symbolName(symbol), symbol.weight, symbol.weight === 0 ? '无' : `[${symbol.rangeStart}, ${symbol.rangeEnd}]`,
+      (symbol.weight / symbol.totalWeight * 100).toFixed(4) + '%']) {
+      const cell = document.createElement('td'); cell.textContent = String(value); row.append(cell);
+    }
+    $('ranges').append(row);
+  }
+}
+function configDisplayName(config) {
+  return '配置' + config.id;
+}
 function refreshConfigDisplay() {
-  const custom = $('config-source').value === 'custom';
-  $('custom-config-panel').hidden = !custom;
+  updateModeUI();
+  const fallback = requestedConfigId && requestedConfigId !== String(window.OlympusVerificationConfig?.id);
+  $('config-fallback').hidden = !fallback;
+  $('config-fallback').textContent = fallback ? '未找到内置配置（configId=' + requestedConfigId + '），已默认使用配置1。' : '';
   try {
     const config = configValue();
-    $('config-version').textContent = '当前使用配置：' + (config.version || '未标注版本');
+    $('config-version').textContent = '当前使用配置：' + configDisplayName(config);
     $('code').value = weightConfigSource(config) + algorithmSource;
+    renderRanges(config);
+    if (!freeCountEdited) {
+      const counts = Object.values(config.symbols.scatterInitialSpins || {}).filter(value => Number.isInteger(value) && value > 0);
+      if (counts.length) $('free-count').value = String(Math.min(...counts));
+    }
   } catch (error) {
-    $('config-version').textContent = custom ? '请导入或粘贴有效的配置 JSON' : error.message;
-    if (algorithmSource) $('code').value = weightConfigSource(window.OlympusVerificationConfig, $('free').checked) + algorithmSource;
+    $('config-version').textContent = '配置不可用：' + error.message;
+    $('ranges').replaceChildren();
+    $('code').value = '// 当前内置配置不可用。\n\n' + algorithmSource;
   }
 }
 async function loadAlgorithmSource() {
@@ -873,7 +1018,6 @@ async function loadAlgorithmSource() {
   }
   refreshConfigDisplay();
 }
-loadAlgorithmSource();
 function notice(message, type = '') { $('notice').className = 'notice '+type; $('notice').textContent = message; }
 function log(message) { $('logs').textContent += '['+new Date().toLocaleTimeString('zh-CN',{hour12:false})+'] '+message+'\n'; }
 function toast(message) { clearTimeout(toastTimer); $('toast').textContent=message; $('toast').hidden=false; toastTimer=setTimeout(() => $('toast').hidden=true,2500); }
@@ -898,23 +1042,10 @@ function setParameterTab(tab) {
   $('hash-panel').hidden = !hashSelected;
   $('config-panel').hidden = hashSelected;
 }
-$('config-source').addEventListener('change',refreshConfigDisplay);
-$('free').addEventListener('change',refreshConfigDisplay);
-$('custom-config').addEventListener('change',refreshConfigDisplay);
-$('config-file').addEventListener('change',async event => {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-  try {
-    $('custom-config').value = await file.text();
-    $('config-source').value = 'custom';
-    refreshConfigDisplay();
-  } catch {
-    notice('读取配置文件失败，请检查文件内容。','error');
-  }
-});
+$('free-count').addEventListener('input',() => { freeCountEdited=true; });
 $('clear').onclick=() => { clearResults();notice('结果和日志已清除，输入已保留。'); };
 $('clear-log').onclick=() => $('logs').textContent='';
- $('reset').onclick=() => { $('form').reset();clearResults();setParameterTab('hash');refreshConfigDisplay();$('notice').className='notice';$('notice').textContent=''; };
+ $('reset').onclick=() => { $('form').reset();freeCountEdited=false;clearResults();setParameterTab('hash');refreshConfigDisplay();$('notice').className='notice';$('notice').textContent=''; };
 $('toggle-code').onclick=() => $('code-panel').open=!$('code-panel').open;
 $('code-panel').addEventListener('toggle',() => $('toggle-code').textContent=$('code-panel').open?'收起算法':'展开算法');
 $('copy').onclick=async () => {
@@ -935,19 +1066,24 @@ function renderFrame() {
   const frame=last.frames.find(item=>item.spinNumber===spinNumber&&item.roundNumber===roundNumber);
   if(!frame)return;
   const removed=new Set(frame.removedPositions || []);
+  const names=new Map(symbolsFor(activeConfig,last.mode).map(symbol=>[symbol.id,symbolName(symbol)]));
   $('board').replaceChildren();
   for(let row=0;row<5;row++)for(let column=0;column<6;column++) {
     const pos=column*5+row,c=frame.board[pos];
     const element=document.createElement('div');element.className='cell';
+    if(c.symbolId===999)element.classList.add('empty-cell');
     if(c.symbolId===activeConfig.symbols.scatterSymbolId)element.classList.add('scatter');
     if(c.symbolId===activeConfig.symbols.multiplierSymbolId)element.classList.add('multiplier');
     if(removed.has(pos))element.classList.add('winning');
     element.title='position '+pos+' · row '+row+' · column '+column+' · symbolId '+c.symbolId;
-    const value=document.createElement('b');value.textContent=c.multiplier!==null?'×'+c.multiplier:String(c.symbolId);
+    const value=document.createElement('b');
+    value.textContent=c.symbolId===999?'':c.multiplier!=null?'×'+c.multiplier:(names.get(c.symbolId) ?? String(c.symbolId));
+    if(c.multiplier==null && value.textContent.length===4)value.classList.add('long-name');
     element.append(value);$('board').append(element);
   }
-  $('frame-info').textContent='第 '+frame.spinNumber+' 转 · 第 '+frame.roundNumber+' 回合'+
-    (frame.roundNumber===1?' · 初始盘面':' · 连消补位后盘面');
+  $('frame-info').textContent='第 '+frame.spinNumber+' 局 · 第 '+frame.roundNumber+' 回合'+
+    (frame.roundNumber===1?' · 初始盘面':' · 连消补位后盘面') +
+    ' · 本局最多出现 ' + last.spins[spinNumber - 1].result.scatterCount + ' 个' + names.get(activeConfig.symbols.scatterSymbolId);
 }
 function updateRounds(selectedRound=1) {
   if(!last)return;
@@ -968,53 +1104,60 @@ $('round-select').onchange=renderFrame;
 function render() {
   $('results').hidden=false;$('empty').hidden=true;$('stats').replaceChildren();
   const cascadeCount=last.spins.reduce((total,spin)=>total+spin.result.cascades.length,0);
-  appendStat('转数',last.spins.length);
+  appendStat('局数',last.spins.length);
   appendStat('回合数',last.frames.length);
   appendStat('连消次数',cascadeCount);
-  appendStat('局型',last.free?'免费局':'普通局');
+  appendStat('验证配置',configDisplayName(activeConfig));
   const turnNumbers=[...new Set(last.frames.map(frame=>frame.spinNumber))];
   $('spin-select').replaceChildren();
   turnNumbers.forEach(turn=>{
     const option=document.createElement('option');
     option.value=turn;
-    option.textContent='第 '+turn+' 转';
+    option.textContent='第 '+turn+' 局';
     $('spin-select').append(option);
   });
   $('spin-select').value='1';
   updateRounds(1);
   $('result-state').textContent='复算完成';
-  $('trace').textContent=last.trace.map(t=>t.kind+' #'+t.index+'\n输入：'+t.input+'\nSHA-256：'+t.digest+'\n完整哈希归一化：'+t.value).join('\n\n');
+  $('trace').textContent=last.trace.map(t=>t.kind+' #'+t.index+'\n输入：'+t.input+'\nSHA-256：'+t.digest+'\n完整哈希归一化：'+t.value+
+    '\n权重位置：'+Math.floor(t.roll)+' / '+t.totalWeight+' · 命中区间：['+t.rangeStart+', '+t.rangeEnd+'] · ID '+t.symbolId+
+    (t.multiplier?'\n倍率：×'+t.multiplier.value+' · 原始位置：'+t.roll+' · 倍率子区间：['+t.multiplier.rangeStart+', '+t.multiplier.rangeEnd+')':'' )).join('\n\n');
+  const visibleResult = spin => { const {nextIndex,...result}=spin.result;return result; };
+  $('result-json').textContent=JSON.stringify({hash:last.hash,configId:activeConfig.id,
+    trigger:last.trigger ? visibleResult(last.trigger) : undefined,spins:last.spins.map(visibleResult)},null,2);
 }
 async function run() {
   clearResults();$('run').disabled=true;const mutable=[...document.querySelectorAll('#form input,#form textarea,#form select'),$('reset')];mutable.forEach(el=>el.disabled=true);$('run').textContent='计算中…';
   try {
-    activeConfig=configValue();const hash=$('hash').value.trim(),free=$('free').checked;
-    const spinCount=free?15:1,spins=[],frames=[],trace=[];
-    let startIndex=1;
-    log('开始复算：'+(free?'免费局':'普通局')+'。');
+    activeConfig=configValue();const hash=$('hash').value.trim(),mode=verificationMode,free=mode==='FREE';
+    const spinCount=free?Number($('free-count').value):1,spins=[],frames=[],trace=[];
+    if (!Number.isInteger(spinCount) || spinCount < 1 || spinCount > 100) throw Error('复算局数须为 1 到 100 的整数');
+    const trigger=free?await V.simulateTrigger(activeConfig,{hash}):null;
+    let startIndex=trigger?trigger.result.nextIndex:1;
+    log('开始复算：'+modeLabels[mode]+'。');
+    if(trigger) {
+      trigger.trace.forEach(item=>trace.push({...item,kind:'触发盘 '+item.kind}));
+      log('触发盘已使用同一Hash复算，免费盘从触发盘结束处继续。');
+    }
     for(let spinNumber=1;spinNumber<=spinCount;spinNumber++) {
-      const spin=await V.simulate(activeConfig,{hash,free,startIndex});
+      const spin=await V.simulate(activeConfig,{hash,mode,startIndex});
       startIndex=spin.result.nextIndex;
       spins.push(spin);
       spin.frames.forEach((frame,roundIndex)=>frames.push({...frame,spinNumber,roundNumber:roundIndex+1}));
-      spin.trace.forEach(item=>trace.push({...item,kind:'转'+spinNumber+' '+item.kind}));
+      spin.trace.forEach(item=>trace.push({...item,kind:'第 '+spinNumber+' 局 '+item.kind}));
     }
-    last={free,spins,frames,trace};
+    last={free,mode,hash,trigger,spins,frames,trace};
     render();
     notice('复算完成。');
     const cascadeCount=spins.reduce((total,spin)=>total+spin.result.cascades.length,0);
-    log('完成 '+spins.length+' 转、'+frames.length+' 个盘面回合；'+cascadeCount+' 次连消。');
+    log('完成 '+spins.length+' 局、'+frames.length+' 个盘面回合；'+cascadeCount+' 次连消。');
   } catch(error) { clearResults();notice(error.message,'error');$('result-state').textContent='运行失败';log('错误：'+error.message); }
   finally {mutable.forEach(el=>el.disabled=false);$('run').disabled=false;$('run').textContent='运行验证';}
 }
 $('run').onclick=run;$('form').onsubmit=e=>{e.preventDefault();run();};
-const params = new URLSearchParams(window.location.search);
-const hashParam = params.get('hash');
-const initialHash = hashParam !== null ? hashParam : params.get('blockHash');
+const initialHash = params.get('hash');
 if (initialHash !== null) $('hash').value = initialHash.trim();
-const freeParam = params.get('free');
-if (freeParam !== null) $('free').checked = /^(true|1|yes)$/i.test(freeParam);
-refreshConfigDisplay();
+loadAlgorithmSource();
 
 </script>
 </body>
