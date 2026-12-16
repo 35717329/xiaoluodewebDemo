@@ -46,7 +46,7 @@
           <label class="wide">开奖哈希（64 位 Hex）<input id="hash" class="mono" placeholder="粘贴本局使用的原始开奖哈希" autocomplete="off" spellcheck="false" required><small>保留原始大小写，不对哈希字符串做转换。</small></label>
           <div class="fields verification-options">
             <div class="mode-field"><span>验证模式</span><span id="mode" class="mode-value" aria-live="polite"></span><small>由链接参数指定。</small></div>
-            <label id="free-count-field" hidden>复算免费局数<input id="free-count" type="number" min="1" max="100" value="15" step="1"><small>按实际局数填写，支持 15、16、17 局及追加后的局数，最多 100 局。</small></label>
+            <label id="free-count-field">复算免费局数<input id="free-count" type="number" min="1" max="100" placeholder="自动计算"><small>仅触发免费局时生效。留空自动计算奖励和追加次数，提前封顶时可填写实际免费局数，最多 100 局。</small></label>
           </div>
           <p id="mode-hint" class="hint wide"></p>
         </div>
@@ -677,8 +677,7 @@
   }
 
   function modeOf(value) {
-    if (value === true || value === 'true') return 'FREE';
-    if (value === false || value == null) return 'STANDARD';
+    if (value == null) return 'STANDARD';
     const mode = String(value).toUpperCase();
     if (!['STANDARD', 'ANTE', 'PURCHASE', 'FREE'].includes(mode)) throw Error('请选择有效的验证模式');
     return mode;
@@ -760,7 +759,7 @@
   }
 
   async function simulate(config, input, hashFn = sha256) {
-    const mode = modeOf(input?.mode ?? (input?.free === true || input?.free === 'true'));
+    const mode = modeOf(input?.mode);
     const currentConfig = validateConfig(config, mode);
     const hash = input?.hash;
     if (typeof hash !== 'string' || !/^[a-fA-F0-9]{64}$/.test(hash)) {
@@ -843,13 +842,18 @@
     }
 
     const countSymbol = symbolId => board.reduce((count, cell) => count + (cell.symbolId === symbolId ? 1 : 0), 0);
+    if (mode === 'PURCHASE') {
+      // 第三行只有两端消耗序号。中间四格固定为 Scatter，其他格为 999。
+      for (let pos = 0; pos < board.length; pos++) {
+        if (pos !== 2 && pos !== 27) board[pos] = makeCell(pos, 999);
+      }
+      for (const position of [7, 12, 17, 22]) board[position] = makeCell(position, scatterId);
+    }
     await fillEmptyCells();
     if (mode === 'PURCHASE') {
-      const first = board[0], second = board[5];
-      board = board.map((_, position) => makeCell(position, 999));
-      board[2] = makeCell(2, first.symbolId, first.multiplier);
-      board[27] = makeCell(27, second.symbolId, second.multiplier);
-      for (const position of [7, 12, 17, 22]) board[position] = makeCell(position, scatterId);
+      for (const pos of [2, 27]) {
+        if (board[pos].symbolId !== scatterId) board[pos] = makeCell(pos, 999);
+      }
     }
 
     const initialBoard = snapshot();
@@ -931,21 +935,29 @@ const $ = id => document.getElementById(id);
 const V = GameVerifier;
 let last = null, activeConfig = null, toastTimer;
 let algorithmSource = '';
-let freeCountEdited = false;
-const modeLabels = { STANDARD: '普通局 STANDARD', FREE: '免费局 FREE' };
 const params = new URLSearchParams(window.location.search);
 const requestedConfigId = params.get('configId')?.trim();
-const verificationMode = /^(true|1|yes)$/i.test(params.get('free') || '') ? 'FREE' : 'STANDARD';
+const purchase = params.get('spinType')?.trim().toUpperCase() === 'PURCHASE_FREE_SPIN';
+const spinType = purchase ? 'PURCHASE_FREE_SPIN' : 'NORMAL';
+const verificationMode = purchase ? 'PURCHASE' : 'STANDARD';
+const modeLabel = purchase ? '购买免费局' : '普通局';
+function selectedConfigSource() {
+  if ($('config-source')?.value !== 'custom') return window.OlympusVerificationConfig;
+  const parsed = JSON.parse($('custom-config').value);
+  if (parsed && parsed.code != null && parsed.code !== 0) throw Error('配置接口返回失败，请粘贴成功的配置回包');
+  return parsed && parsed.data && !Array.isArray(parsed.data) ? parsed.data : parsed;
+}
 const symbolsFor = V.symbolsFor;
 const multipliersFor = V.multipliersFor;
 function configValue() {
-  const config = window.OlympusVerificationConfig;
+  const config = selectedConfigSource();
   if (!config) throw Error('验证器内置配置未加载');
   return V.validateConfig(JSON.parse(JSON.stringify(config)), verificationMode);
 }
 function weightConfigSource(config, mode = verificationMode) {
   const weights = {
-    spinType: mode,
+    spinType,
+    mode,
     symbols: V.weightRanges(config, mode).map(({id, code, weight, rangeStart, rangeEnd, totalWeight}) => ({id, code, weight, rangeStart, rangeEnd, totalWeight})),
     multipliers: multipliersFor(config, mode).map(({value, weight}) => ({value, weight})),
     multiplierRule: '使用同一符号Hash在倍率符号父区间内的位置，按倍率权重划分子区间；不再生成独立倍率Hash'
@@ -954,12 +966,10 @@ function weightConfigSource(config, mode = verificationMode) {
     + JSON.stringify(weights, null, 2) + ';\n\n';
 }
 function updateModeUI() {
-  const mode = verificationMode;
-  $('mode').textContent = modeLabels[mode];
-  $('free-count-field').hidden = mode !== 'FREE';
-  $('mode-hint').textContent = mode === 'FREE'
-    ? '先复算普通局触发盘，再用同一开奖哈希接续复算指定局数的免费局。请将追加的局数计入总数。'
-    : '复算普通局的盘面及连消过程。';
+  $('mode').textContent = modeLabel + ' · ' + spinType;
+  $('mode-hint').textContent = purchase
+    ? '购买触发盘消耗前两个序号，免费局使用同一 Hash，从序号 3 开始。'
+    : '复算普通局和全部连消。若盘面触发免费局，沿用同一 Hash 从最后一个符号之后继续。';
 }
 const symbolNames = new Map([
   ['BLUE', '匕首'], ['GREEN', '格洛克'], ['YELLOW', '震爆手雷'],
@@ -970,9 +980,9 @@ const symbolNames = new Map([
 function symbolName(symbol) {
   return symbolNames.get(symbol.code) ?? symbol.code ?? String(symbol.id);
 }
-function renderRanges(config) {
+function renderRanges(config, mode = verificationMode) {
   $('ranges').replaceChildren();
-  for (const symbol of V.weightRanges(config, verificationMode)) {
+  for (const symbol of V.weightRanges(config, mode)) {
     const row = document.createElement('tr');
     for (const value of [symbol.id, symbolName(symbol), symbol.weight, symbol.weight === 0 ? '无' : `[${symbol.rangeStart}, ${symbol.rangeEnd}]`,
       (symbol.weight / symbol.totalWeight * 100).toFixed(4) + '%']) {
@@ -986,7 +996,9 @@ function configDisplayName(config) {
 }
 function refreshConfigDisplay() {
   updateModeUI();
-  const fallback = requestedConfigId && requestedConfigId !== String(window.OlympusVerificationConfig?.id);
+  const custom = $('config-source')?.value === 'custom';
+  if ($('custom-config-panel')) $('custom-config-panel').hidden = !custom;
+  const fallback = !custom && requestedConfigId && requestedConfigId !== String(window.OlympusVerificationConfig?.id);
   $('config-fallback').hidden = !fallback;
   $('config-fallback').textContent = fallback ? '未找到内置配置（configId=' + requestedConfigId + '），已默认使用配置1。' : '';
   try {
@@ -994,10 +1006,6 @@ function refreshConfigDisplay() {
     $('config-version').textContent = '当前使用配置：' + configDisplayName(config);
     $('code').value = weightConfigSource(config) + algorithmSource;
     renderRanges(config);
-    if (!freeCountEdited) {
-      const counts = Object.values(config.symbols.scatterInitialSpins || {}).filter(value => Number.isInteger(value) && value > 0);
-      if (counts.length) $('free-count').value = String(Math.min(...counts));
-    }
   } catch (error) {
     $('config-version').textContent = '配置不可用：' + error.message;
     $('ranges').replaceChildren();
@@ -1042,10 +1050,22 @@ function setParameterTab(tab) {
   $('hash-panel').hidden = !hashSelected;
   $('config-panel').hidden = hashSelected;
 }
-$('free-count').addEventListener('input',() => { freeCountEdited=true; });
+$('config-source')?.addEventListener('change',refreshConfigDisplay);
+$('custom-config')?.addEventListener('change',refreshConfigDisplay);
+$('config-file')?.addEventListener('change',async event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  try {
+    $('custom-config').value = await file.text();
+    $('config-source').value = 'custom';
+    refreshConfigDisplay();
+  } catch {
+    notice('读取配置文件失败，请检查文件内容。','error');
+  }
+});
 $('clear').onclick=() => { clearResults();notice('结果和日志已清除，输入已保留。'); };
 $('clear-log').onclick=() => $('logs').textContent='';
- $('reset').onclick=() => { $('form').reset();freeCountEdited=false;clearResults();setParameterTab('hash');refreshConfigDisplay();$('notice').className='notice';$('notice').textContent=''; };
+$('reset').onclick=() => { $('form').reset();clearResults();setParameterTab('hash');refreshConfigDisplay();$('notice').className='notice';$('notice').textContent=''; };
 $('toggle-code').onclick=() => $('code-panel').open=!$('code-panel').open;
 $('code-panel').addEventListener('toggle',() => $('toggle-code').textContent=$('code-panel').open?'收起算法':'展开算法');
 $('copy').onclick=async () => {
@@ -1066,7 +1086,8 @@ function renderFrame() {
   const frame=last.frames.find(item=>item.spinNumber===spinNumber&&item.roundNumber===roundNumber);
   if(!frame)return;
   const removed=new Set(frame.removedPositions || []);
-  const names=new Map(symbolsFor(activeConfig,last.mode).map(symbol=>[symbol.id,symbolName(symbol)]));
+  const spin=last.spins[spinNumber - 1];
+  const names=new Map(symbolsFor(activeConfig,spin.mode).map(symbol=>[symbol.id,symbolName(symbol)]));
   $('board').replaceChildren();
   for(let row=0;row<5;row++)for(let column=0;column<6;column++) {
     const pos=column*5+row,c=frame.board[pos];
@@ -1081,13 +1102,16 @@ function renderFrame() {
     if(c.multiplier==null && value.textContent.length===4)value.classList.add('long-name');
     element.append(value);$('board').append(element);
   }
-  $('frame-info').textContent='第 '+frame.spinNumber+' 局 · 第 '+frame.roundNumber+' 回合'+
+  $('frame-info').textContent=spin.label+' · 第 '+frame.roundNumber+' 回合'+
     (frame.roundNumber===1?' · 初始盘面':' · 连消补位后盘面') +
-    ' · 本局最多出现 ' + last.spins[spinNumber - 1].result.scatterCount + ' 个' + names.get(activeConfig.symbols.scatterSymbolId);
+    ' · 本局最多出现 ' + spin.result.scatterCount + ' 个' + names.get(activeConfig.symbols.scatterSymbolId);
 }
 function updateRounds(selectedRound=1) {
   if(!last)return;
   const spinNumber=Number($('spin-select').value);
+  const mode=last.spins[spinNumber - 1].mode;
+  renderRanges(activeConfig,mode);
+  $('code').value=weightConfigSource(activeConfig,mode)+algorithmSource;
   const spinFrames=last.frames.filter(frame=>frame.spinNumber===spinNumber);
   $('round-select').replaceChildren();
   spinFrames.forEach(frame=>{
@@ -1113,7 +1137,7 @@ function render() {
   turnNumbers.forEach(turn=>{
     const option=document.createElement('option');
     option.value=turn;
-    option.textContent='第 '+turn+' 局';
+    option.textContent=last.spins[turn - 1].label;
     $('spin-select').append(option);
   });
   $('spin-select').value='1';
@@ -1122,31 +1146,52 @@ function render() {
   $('trace').textContent=last.trace.map(t=>t.kind+' #'+t.index+'\n输入：'+t.input+'\nSHA-256：'+t.digest+'\n完整哈希归一化：'+t.value+
     '\n权重位置：'+Math.floor(t.roll)+' / '+t.totalWeight+' · 命中区间：['+t.rangeStart+', '+t.rangeEnd+'] · ID '+t.symbolId+
     (t.multiplier?'\n倍率：×'+t.multiplier.value+' · 原始位置：'+t.roll+' · 倍率子区间：['+t.multiplier.rangeStart+', '+t.multiplier.rangeEnd+')':'' )).join('\n\n');
-  const visibleResult = spin => { const {nextIndex,...result}=spin.result;return result; };
-  $('result-json').textContent=JSON.stringify({hash:last.hash,configId:activeConfig.id,
-    trigger:last.trigger ? visibleResult(last.trigger) : undefined,spins:last.spins.map(visibleResult)},null,2);
+  const visibleResult = spin => { const {nextIndex,...result}=spin.result;return {spinType:spin.spinType,...result}; };
+  $('result-json').textContent=JSON.stringify({hash:last.hash,configId:activeConfig.id,spinType:last.spinType,
+    spins:last.spins.map(visibleResult)},null,2);
 }
 async function run() {
   clearResults();$('run').disabled=true;const mutable=[...document.querySelectorAll('#form input,#form textarea,#form select'),$('reset')];mutable.forEach(el=>el.disabled=true);$('run').textContent='计算中…';
   try {
-    activeConfig=configValue();const hash=$('hash').value.trim(),mode=verificationMode,free=mode==='FREE';
-    const spinCount=free?Number($('free-count').value):1,spins=[],frames=[],trace=[];
-    if (!Number.isInteger(spinCount) || spinCount < 1 || spinCount > 100) throw Error('复算局数须为 1 到 100 的整数');
-    const trigger=free?await V.simulateTrigger(activeConfig,{hash}):null;
-    let startIndex=trigger?trigger.result.nextIndex:1;
-    log('开始复算：'+modeLabels[mode]+'。');
-    if(trigger) {
-      trigger.trace.forEach(item=>trace.push({...item,kind:'触发盘 '+item.kind}));
-      log('触发盘已使用同一Hash复算，免费盘从触发盘结束处继续。');
+    activeConfig=configValue();
+    const hash=$('hash').value.trim();
+    log('开始复算：'+modeLabel+'。');
+    const spins=[],frames=[],trace=[];
+    function appendSpin(spin, mode, label, type) {
+      const spinNumber=spins.push({...spin,mode,label,spinType:type});
+      spin.frames.forEach((frame,i)=>frames.push({...frame,spinNumber,roundNumber:i+1}));
+      spin.trace.forEach(item=>trace.push({...item,kind:label+' '+item.kind}));
     }
-    for(let spinNumber=1;spinNumber<=spinCount;spinNumber++) {
-      const spin=await V.simulate(activeConfig,{hash,mode,startIndex});
-      startIndex=spin.result.nextIndex;
-      spins.push(spin);
-      spin.frames.forEach((frame,roundIndex)=>frames.push({...frame,spinNumber,roundNumber:roundIndex+1}));
-      spin.trace.forEach(item=>trace.push({...item,kind:'第 '+spinNumber+' 局 '+item.kind}));
+    const first=await V.simulate(activeConfig,{hash,mode:verificationMode,startIndex:1});
+    // scatterCount 已包含初始盘和每次连消补位后盘面的最大值。
+    const rules=activeConfig.symbols;
+    const initial=rules.scatterInitialSpins?.[Math.min(6,first.result.scatterCount)] ?? 0;
+    if (!Number.isInteger(initial) || initial<0) throw Error('初始免费局数配置无效');
+    const firstType=purchase ? 'PURCHASE_FREE_SPIN' : initial>0 ? 'TRIGGER_FREE_SPIN' : 'NORMAL';
+    appendSpin(first,verificationMode,initial>0 ? '触发盘' : '第 1 局',firstType);
+    if (initial>0) {
+      const count=$('free-count').value !== '' ? Number($('free-count').value) : null;
+      if (count !== null && (!Number.isInteger(count) || count < 1 || count > 100)) {
+        throw Error('复算免费局数须为 1 到 100 的整数');
+      }
+      let total=count ?? initial;
+      let startIndex=first.result.nextIndex;
+      log('触发盘奖励 '+initial+' 局，首局免费从序号 '+startIndex+' 开始。');
+      for (let i=1;i<=total;i++) {
+        if (total>100) throw Error('自动复算超过 100 局，请按实际记录填写免费局数。');
+        const spin=await V.simulate(activeConfig,{hash,mode:'FREE',startIndex});
+        appendSpin(spin,'FREE','免费第 '+i+' 局','FREE_SPIN');
+        startIndex=spin.result.nextIndex;
+        const tier=Math.min(6,spin.result.scatterCount);
+        const extra=rules.scatterRetriggerSpins?.[tier] ?? 0;
+        if (!Number.isInteger(extra) || extra<0) throw Error('免费局追加次数配置无效');
+        if (extra && count===null) {
+          total+=extra;
+          log('免费第 '+i+' 局追加 '+extra+' 局。');
+        }
+      }
     }
-    last={free,mode,hash,trigger,spins,frames,trace};
+    last={spinType:firstType,hash,spins,frames,trace};
     render();
     notice('复算完成。');
     const cascadeCount=spins.reduce((total,spin)=>total+spin.result.cascades.length,0);
@@ -1155,7 +1200,7 @@ async function run() {
   finally {mutable.forEach(el=>el.disabled=false);$('run').disabled=false;$('run').textContent='运行验证';}
 }
 $('run').onclick=run;$('form').onsubmit=e=>{e.preventDefault();run();};
-const initialHash = params.get('hash');
+const initialHash = params.get('hash') ?? params.get('blockHash');
 if (initialHash !== null) $('hash').value = initialHash.trim();
 loadAlgorithmSource();
 
